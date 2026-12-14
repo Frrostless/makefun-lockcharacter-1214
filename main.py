@@ -1,27 +1,24 @@
 #!/usr/bin/env python3
-"""Lock the Character formula, version 1 (ID-string freeze, champion).
+"""Lock the Character formula, version 2 (storyboard-first cluster).
 
-Covers all four judge axes in 1000 characters: reference sheet and
-identity anchors, shot template with negative prompt, one fixed
-voice with lip-sync, and a finish pass with drift repair.
+Keyframe-first workflow: approve stills before spending on motion.
 """
 
 import os
 
 TEXT = (
-    "1 LOCK: Build a reference sheet (front/side/back + 6 expressions) and freeze an "
-    "ID string: '[name], [build], [face], [hair], [outfit + palette hex], [signature "
-    "prop]'. Paste it verbatim first in every prompt; same seed + reference image/LoRA; "
-    "never redesign mid-story.\n"
-    "2 SHOT: '[ID string], [action/expression], [location], [camera: wide/close, lens, "
-    "move], [lighting], [style], 16:9'. Negative: 'different face/outfit, extra fingers, "
-    "morphing, flicker, text'.\n"
-    "3 VOICE: One cloned voice profile (pitch/pace/accent fixed); dialogue max 12 "
-    "words/shot; generate audio first and lip-sync to it; ambience under dialogue, "
-    "music/SFX only on action beats.\n"
-    "4 FINISH: Generate 720p, keep takes whose face matches the sheet, deflicker, "
-    "interpolate to 24fps, upscale 2x, export H.264 1080p. Face drifted? Re-anchor to "
-    "the sheet; never re-roll the seed."
+    "STORYBOARD FIRST, MOTION SECOND.\n"
+    "1 SHEET: One character sheet (turnaround + expressions + outfit palette hex) and "
+    "one location plate per scene. Every shot prompt starts with the same ID string: "
+    "'[name, face, hair, outfit, signature prop]', same seed and reference image.\n"
+    "2 KEYFRAMES: Generate each shot as a still first: '[ID string], [pose/expression], "
+    "[location plate], [camera], [lighting], [style]'. Negative: 'new face, new outfit, "
+    "extra limbs, text'. Approve the still against the sheet before animating; animate "
+    "only approved frames, 3-5 seconds each, camera move named in the prompt.\n"
+    "3 SOUND: Record or clone one voice once; cut dialogue to the keyframes, lip-sync "
+    "after; room tone throughout, music ducked under speech, SFX on visible actions.\n"
+    "4 FINISH: Deflicker, interpolate to 24fps, upscale 2x, export 1080p H.264. A "
+    "drifting shot returns to its approved still, never to chance."
 )
 
 
