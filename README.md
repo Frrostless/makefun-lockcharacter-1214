@@ -1,6 +1,7 @@
 # Lock the Character, Lock the Look
 
 ![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-orange)
+[![reward](https://make.fun/badge/u-jackxyz72-lock-the-character-lock-the-look-5384e976/Frrostless/makefun-lockcharacter-1214/reward.svg)](https://make.fun/bounty/u-jackxyz72-lock-the-character-lock-the-look-5384e976?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-lock-the-character-lock-the-look-5384e976)
 ![Python](https://img.shields.io/badge/Python-3-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
