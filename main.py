@@ -1,27 +1,32 @@
 #!/usr/bin/env python3
-"""Lock the Character formula, version 1 (ID-string freeze, champion).
+"""Lock the Character formula, version 5 (failure-first diagnostic).
 
-Covers all four judge axes in 1000 characters: reference sheet and
-identity anchors, shot template with negative prompt, one fixed
-voice with lip-sync, and a finish pass with drift repair.
+Orthogonal rebuild of the v1 four-section checklist: opens with the
+three causes of drift and routes each symptom to its fix, covering
+character consistency, voice, picture quality and the shot template
+with troubleshooting inside 1000 characters. Selected after R1 by a
+dual-judge gate (4/4 vs the v1 final); TEXT is the judged wording.
 """
 
 import os
 
 TEXT = (
-    "1 LOCK: Build a reference sheet (front/side/back + 6 expressions) and freeze an "
-    "ID string: '[name], [build], [face], [hair], [outfit + palette hex], [signature "
-    "prop]'. Paste it verbatim first in every prompt; same seed + reference image/LoRA; "
+    "Drift has 3 causes only: your words change, your reference changes, or the shot "
+    "asks too much. Fix in that order.\n"
+    "FACE CHANGES SHOT TO SHOT -> prompt drift. Freeze an ID string '[name], [build], "
+    "[face], [hair], [outfit + palette hex], [signature prop]', paste verbatim first, "
+    "every prompt, same seed + reference sheet (front/side/back, 6 expressions)/LoRA; "
     "never redesign mid-story.\n"
-    "2 SHOT: '[ID string], [action/expression], [location], [camera: wide/close, lens, "
-    "move], [lighting], [style], 16:9'. Negative: 'different face/outfit, extra fingers, "
-    "morphing, flicker, text'.\n"
-    "3 VOICE: One cloned voice profile (pitch/pace/accent fixed); dialogue max 12 "
-    "words/shot; generate audio first and lip-sync to it; ambience under dialogue, "
-    "music/SFX only on action beats.\n"
-    "4 FINISH: Generate 720p, keep takes whose face matches the sheet, deflicker, "
-    "interpolate to 24fps, upscale 2x, export H.264 1080p. Face drifted? Re-anchor to "
-    "the sheet; never re-roll the seed."
+    "OUTFIT SWAPS, EXTRA FINGERS -> overloaded shot. One action/expression, 3-5s, "
+    "template '[ID], [action], [place], [camera: wide/close, lens, move], [light], "
+    "[style], 16:9'; negative 'different face/outfit, morphing, extra limbs, flicker, "
+    "text'.\n"
+    "VOICE/MOUTH WRONG -> audio came last. One cloned voice (pitch/pace/accent fixed), "
+    "max 12 words/shot, audio first, lip-sync to it; ambience under, music/SFX on "
+    "beats.\n"
+    "LOOKS CHEAP -> finish, don't regenerate: generate 720p, keep matching takes, "
+    "deflicker, interpolate 24fps, upscale 2x, export H.264 1080p. Still drifted? "
+    "Re-anchor to the sheet; never re-roll the seed."
 )
 
 
