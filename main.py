@@ -1,25 +1,27 @@
 #!/usr/bin/env python3
-"""Lock the Character formula, version 4 (one-character budget cluster).
+"""Lock the Character formula, version 1 (ID-string freeze, champion).
 
-Smallest viable pipeline for a first-time creator: one character,
-one room, voice first.
+Covers all four judge axes in 1000 characters: reference sheet and
+identity anchors, shot template with negative prompt, one fixed
+voice with lip-sync, and a finish pass with drift repair.
 """
 
 import os
 
 TEXT = (
-    "ONE CHARACTER, ONE ROOM, ZERO DRIFT - the beginner pipeline.\n"
-    "1 Make a reference sheet (front, side, back, 6 expressions) and write the ID "
-    "string once: '[name], [face], [hair], [outfit + colours], [one prop you never "
-    "drop]'. It opens every prompt, word for word, with the same seed and reference "
-    "image.\n"
-    "2 Each shot: '[ID string], [one action], [one expression], same room, [wide or "
-    "close-up], [soft window light], [style]'. Negative: 'different person, new clothes, "
-    "extra fingers, flicker'. Keep shots under 5 seconds; consistency loves short.\n"
-    "3 Voice first: clone or record one voice, keep pitch and pace identical, lip-sync "
-    "the picture to the finished line; add room tone, then music under, SFX on actions.\n"
-    "4 Polish: keep takes matching the sheet, deflicker, interpolate to 24fps, upscale "
-    "2x, export 1080p. Drift fix: strengthen the reference, never change the seed."
+    "1 LOCK: Build a reference sheet (front/side/back + 6 expressions) and freeze an "
+    "ID string: '[name], [build], [face], [hair], [outfit + palette hex], [signature "
+    "prop]'. Paste it verbatim first in every prompt; same seed + reference image/LoRA; "
+    "never redesign mid-story.\n"
+    "2 SHOT: '[ID string], [action/expression], [location], [camera: wide/close, lens, "
+    "move], [lighting], [style], 16:9'. Negative: 'different face/outfit, extra fingers, "
+    "morphing, flicker, text'.\n"
+    "3 VOICE: One cloned voice profile (pitch/pace/accent fixed); dialogue max 12 "
+    "words/shot; generate audio first and lip-sync to it; ambience under dialogue, "
+    "music/SFX only on action beats.\n"
+    "4 FINISH: Generate 720p, keep takes whose face matches the sheet, deflicker, "
+    "interpolate to 24fps, upscale 2x, export H.264 1080p. Face drifted? Re-anchor to "
+    "the sheet; never re-roll the seed."
 )
 
 
