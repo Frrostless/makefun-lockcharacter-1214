@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
-"""Lock the Character formula, version 3 (continuity-bible cluster).
+"""Lock the Character formula, version 4 (one-character budget cluster).
 
-Wardrobe/prop/background continuity tables plus match-cut transitions.
+Smallest viable pipeline for a first-time creator: one character,
+one room, voice first.
 """
 
 import os
 
 TEXT = (
-    "THE CONTINUITY BIBLE (one page, never edited mid-film): face + hair + proportions; "
-    "outfit with palette hex; signature prop; voice profile (pitch, pace, accent); "
-    "style line. Copy the bible's ID string into every prompt unchanged, same seed, "
-    "same reference image.\n"
-    "SHOT TEMPLATE: '[ID string], [action], [expression], [location from bible], "
-    "[camera + move], [lighting], [style]'. Negative: 'different character, wardrobe "
-    "change, morphing hands, flicker, subtitles'. Log each shot's outfit state, prop "
-    "hand and background so the next shot matches; end shots on a movement the next "
-    "shot continues (match cut).\n"
-    "SOUND: One voice for the whole film, lines under 12 words, lip-sync to finished "
-    "audio; ambience continuous across cuts, music/SFX cued to actions.\n"
-    "FINISH: 720p takes, reject any off-bible face, deflicker, interpolate to 24fps, "
-    "upscale 2x, export 1080p H.264."
+    "ONE CHARACTER, ONE ROOM, ZERO DRIFT - the beginner pipeline.\n"
+    "1 Make a reference sheet (front, side, back, 6 expressions) and write the ID "
+    "string once: '[name], [face], [hair], [outfit + colours], [one prop you never "
+    "drop]'. It opens every prompt, word for word, with the same seed and reference "
+    "image.\n"
+    "2 Each shot: '[ID string], [one action], [one expression], same room, [wide or "
+    "close-up], [soft window light], [style]'. Negative: 'different person, new clothes, "
+    "extra fingers, flicker'. Keep shots under 5 seconds; consistency loves short.\n"
+    "3 Voice first: clone or record one voice, keep pitch and pace identical, lip-sync "
+    "the picture to the finished line; add room tone, then music under, SFX on actions.\n"
+    "4 Polish: keep takes matching the sheet, deflicker, interpolate to 24fps, upscale "
+    "2x, export 1080p. Drift fix: strengthen the reference, never change the seed."
 )
 
 
